@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>I Love You </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ff9a9e 0%, #fad0c4 30%, #fad0c4 70%, #ffdde1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Poppins', 'Khmer OS', 'Moul', 'Noto Sans Khmer', system-ui, -apple-system, 'Roboto', sans-serif;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "❤️";
+            font-size: 22vw;
+            position: absolute;
+            bottom: -10%;
+            left: -10%;
+            opacity: 0.08;
+            pointer-events: none;
+            animation: floatHeart 16s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "💖";
+            font-size: 18vw;
+            position: absolute;
+            top: -5%;
+            right: -5%;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: floatHeartReverse 14s infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            100% {
+                transform: translate(4%, -6%) rotate(12deg);
+            }
+        }
+
+        @keyframes floatHeartReverse {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            100% {
+                transform: translate(-5%, 5%) rotate(-10deg);
+            }
+        }
+
+        .love-card {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+            width: 100%;
+            background: rgba(255, 248, 245, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 68px;
+            box-shadow: 0 40px 65px rgba(255, 80, 120, 0.3), 0 15px 30px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+            padding: 2.8rem 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 220, 210, 0.8);
+        }
+
+        .message-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+        }
+
+        .khmer-text {
+            font-size: clamp(2.1rem, 10vw, 4rem);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            line-height: 1.3;
+            background: linear-gradient(135deg, #c7556e, #a1354f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            transition: transform 0.2s;
+        }
+
+        .decoration-line {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 0.6rem 0;
+        }
+
+        .heart-icon {
+            font-size: 2rem;
+            display: inline-block;
+            animation: pulse 1.6s infinite;
+            color: #e65c7e;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.15); opacity: 1; }
+        }
+
+        .line {
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(90deg, #ffaaa5, #ff6f91, #ffaaa5);
+            border-radius: 5px;
+        }
+
+        .sub-message {
+            font-size: 1.1rem;
+            color: #a5556e;
+            font-weight: 500;
+            background: rgba(255, 230, 225, 0.7);
+            padding: 0.45rem 1.2rem;
+            border-radius: 80px;
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-family: inherit;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-hearts span {
+            position: absolute;
+            display: block;
+            font-size: 1.4rem;
+            animation: floatAround 9s linear infinite;
+            color: rgba(255, 90, 120, 0.4);
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes floatAround {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0.1;
+            }
+        }
+
+        .love-badge {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem 1rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #dd4b6e;
+            background: rgba(255, 245, 240, 0.8);
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid #ffbfb0;
+        }
+
+        .love-badge span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        @media (max-width: 550px) {
+            .love-card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 48px;
+            }
+            .decoration-line .line {
+                width: 40px;
+            }
+            .sub-message {
+                font-size: 0.85rem;
+            }
+        }
+
+        .love-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 45px 70px rgba(230, 70, 100, 0.4);
+            transition: 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .cute-footer {
+            margin-top: 1.8rem;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            color: #cf7b91;
+        }
+    </style>
+</head>
+<body>
+
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<div class="love-card">
+    <div class="message-container">
+        <div class="decoration-line">
+            <div class="line"></div>
+            <span class="heart-icon" style="animation-delay: 0s;">❤️</span>
+            <div class="line"></div>
+        </div>
+        
+        <div class="khmer-text">
+            កុំ​ ខឹងក្មេង<br> 
+            ប៉ាកែ​ ងរ
+        </div>
+        
+        <div class="sub-message">
+            💕 ដាច់ចិត្ត​ ដែរមែន 🥺 💕
+        </div>
+        
+        <div class="love-badge">
+            <span>✨ I love you ✨</span>
+            <span>🥺 សិស្សពូកែ 🥺</span>
+            <span>💗 don't be angry 💗</span>
+        </div>
+        
+        <div class="cute-footer">
+            <span>🌸 មើលអី U នឹង 🌸</span>
+            <span>😚 មើល ហើយនៅខឹងគេហៅក្មេងឡប់ 😚</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function createFloatingLovers() {
+        const container = document.getElementById('floatingHearts');
+        if (!container) return;
+        const heartSymbols = ['❤️', '💖', '💗', '💓', '💕', '💞', '🌸', '🌹', '✨', '😘'];
+        const numberOfElements = 40;
+        
+        for (let i = 0; i < numberOfElements; i++) {
+            const heartSpan = document.createElement('span');
+            const randomHeart = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heartSpan.innerHTML = randomHeart;
+            const size = 0.6 + Math.random() * 1.6;
+            heartSpan.style.fontSize = `${size}rem`;
+            const leftPos = Math.random() * 100;
+            heartSpan.style.left = `${leftPos}%`;
+            const duration = 6 + Math.random() * 12;
+            heartSpan.style.animationDuration = `${duration}s`;
+            const delay = Math.random() * 15;
+            heartSpan.style.animationDelay = `${delay}s`;
+            const opacityVal = 0.2 + Math.random() * 0.4;
+            heartSpan.style.opacity = opacityVal;
+            heartSpan.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+            container.appendChild(heartSpan);
+        }
+        
+        for (let i = 0; i < 12; i++) {
+            const bigHeart = document.createElement('span');
+            bigHeart.innerHTML = '❤️';
+            const bigSize = 2 + Math.random() * 2.5;
+            bigHeart.style.fontSize = `${bigSize}rem`;
+            bigHeart.style.left = `${Math.random() * 100}%`;
+            bigHeart.style.animationDuration = `${12 + Math.random() * 16}s`;
+            bigHeart.style.animationDelay = `${Math.random() * 20}s`;
+            bigHeart.style.opacity = 0.12 + Math.random() * 0.2;
+            bigHeart.style.zIndex = '0';
+            container.appendChild(bigHeart);
+        }
+    })();
+    
+    const card = document.querySelector('.love-card');
+    if(card) {
+        card.addEventListener('mouseenter', () => {
+            console.log("💌 I LOVE YOU — កុំខឹងក្មេង ឈ្លើយ 💌");
+        });
+    }
+    
+    document.title = "💖 កុំខឹងក្មេង ប៉ាកែងរ 💖 I Love You 💖";
+    
+    card.addEventListener('click', (e) => {
+        const rippleHeart = document.createElement('div');
+        rippleHeart.innerText = '💗';
+        rippleHeart.style.position = 'fixed';
+        rippleHeart.style.left = `${e.clientX - 15}px`;
+        rippleHeart.style.top = `${e.clientY - 15}px`;
+        rippleHeart.style.fontSize = '2rem';
+        rippleHeart.style.pointerEvents = 'none';
+        rippleHeart.style.zIndex = '999';
+        rippleHeart.style.opacity = '0.8';
+        rippleHeart.style.transition = 'transform 0.5s ease-out, opacity 0.6s';
+        rippleHeart.style.transform = 'scale(0.5)';
+        document.body.appendChild(rippleHeart);
+        
+        requestAnimationFrame(() => {
+            rippleHeart.style.transform = 'scale(2.2)';
+            rippleHeart.style.opacity = '0';
+        });
+        setTimeout(() => {
+            rippleHeart.remove();
+        }, 600);
+    });
+    
+    console.log("%c✨ I LOVE YOU —  កុំខឹងក្មេង ប៉ាកែងរ ✨", "color: #e85d7e; font-size: 18px; font-weight: bold; background: #fff0f0; padding: 6px 12px; border-radius: 40px;");
+    console.log("%c❤️យល់នៅ ❤️", "color:#b34162; font-size:14px");
+</script>
+</body>
+</html>
